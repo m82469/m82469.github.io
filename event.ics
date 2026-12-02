@@ -8,21 +8,21 @@ UID:wedding-lyubov-konstantin-20270806@m82469.github.io
 DTSTAMP:20261202T000000Z
 DTSTART:20270806T090000Z
 DTEND:20270806T170000Z
-SUMMARY:Свадьба Любови и Константина
+SUMMARY:Свадьба Константина и Любови
 LOCATION:Ресторан «Selfie»\, Астана
 DESCRIPTION:Сбор гостей в 14:00\, церемония в 15:00. 
  Приглашение: https://m82469.github.io/
 URL:https://m82469.github.io/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через неделю свадьба Любови и Конс
- тантина
+DESCRIPTION:Через неделю свадьба Константина 
+ и Любови
 TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Завтра свадьба Любови и Константи
- на
+DESCRIPTION:Завтра свадьба Константина и Любо
+ ви
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
