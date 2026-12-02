@@ -180,6 +180,12 @@
   @keyframes tick{0%{opacity:0;transform:translateY(-35%);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
   .countdown small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
 
+  .cal-add{margin-top:34px}
+  .cal-add .btn{margin-top:0}
+  .cal-links{margin-top:14px;font-size:15px;color:var(--ink-soft);display:flex;justify-content:center;gap:10px}
+  .cal-links a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+  .cal-links a:hover{color:var(--ink);border-color:var(--gold)}
+
   /* Тайминг */
   .timeline{position:relative;text-align:left;margin:10px auto 0;padding-left:38px;max-width:420px}
   .timeline::before{content:"";position:absolute;left:9px;top:12px;bottom:28px;width:1px;background:linear-gradient(var(--gold),var(--line));transform:scaleY(0);transform-origin:top;transition:transform 2.4s cubic-bezier(.6,.1,.2,1)}
@@ -394,6 +400,10 @@
       <div><b id="cd-m">0</b><small>минут</small></div>
       <div><b id="cd-s">0</b><small>секунд</small></div>
     </div>
+    <div class="cal-add reveal" style="--d:.2s">
+      <a class="btn" id="calBtn" href="event.ics">Добавить в календарь</a>
+      <div class="cal-links"><a id="gcal" href="#" target="_blank" rel="noopener">Google Календарь</a><span>·</span><a href="event.ics">iPhone / Outlook</a></div>
+    </div>
   </section>
 
   <section>
@@ -498,6 +508,20 @@ const $ = id => document.getElementById(id);
   for(let i=0;i<first;i++) html += `<span style="--i:${k++}"></span>`;
   for(let d=1; d<=days; d++) html += `<span style="--i:${k++}" class="${d===WEDDING.getDate()?'day':''}">${d}</span>`;
   $('calendar').innerHTML = html;
+})();
+
+/* ---------- Добавить в календарь ----------
+   Время в UTC: Астана = UTC+5, значит 14:00 → 09:00Z, 22:00 → 17:00Z.
+   Если меняете дату или время — поправьте и тут, и в файле event.ics */
+(() => {
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Свадьба Любови и Константина')
+    + '&dates=20270806T090000Z/20270806T170000Z&ctz=Asia/Almaty'
+    + '&location=' + encodeURIComponent('Ресторан «Selfie», Астана')
+    + '&details=' + encodeURIComponent('Сбор гостей в 14:00, церемония в 15:00.\nПриглашение: https://m82469.github.io/');
+  $('gcal').href = g;
+  // На Android удобнее Google Календарь, на iPhone и компьютере — файл .ics
+  if(/Android/i.test(navigator.userAgent)){ const b = $('calBtn'); b.href = g; b.target = '_blank'; b.rel = 'noopener'; }
 })();
 
 /* ---------- Таймер ---------- */

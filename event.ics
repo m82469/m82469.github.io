@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lyubov & Konstantin//Wedding//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-lyubov-konstantin-20270806@m82469.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20270806T090000Z
+DTEND:20270806T170000Z
+SUMMARY:Свадьба Любови и Константина
+LOCATION:Ресторан «Selfie»\, Астана
+DESCRIPTION:Сбор гостей в 14:00\, церемония в 15:00. 
+ Приглашение: https://m82469.github.io/
+URL:https://m82469.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через неделю свадьба Любови и Конс
+ тантина
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра свадьба Любови и Константи
+ на
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
